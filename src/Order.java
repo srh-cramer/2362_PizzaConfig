@@ -21,4 +21,16 @@ public class Order {
                 "items=" + items +
                 '}';
     }
+
+    public double calcTotalPrice(){
+        double totalPrice = 0.0;
+        for (int i = 0; i < this.items.size(); i++){
+            Pizza currentPizza = items.get(i);
+            totalPrice += currentPizza.getPrice();
+            for (int j = 0; j < currentPizza.getAddIngredients().size(); j++){
+                totalPrice += currentPizza.getAddIngredients().get(j).getSurcharge();
+            }
+        }
+        return totalPrice;
+    }
 }
